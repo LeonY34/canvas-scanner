@@ -1,5 +1,7 @@
 # Canvas Scanner
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
+
 监控一门课的交大课堂直播，区分当前课程签到码和其他二维码。Python 3.12+，使用 uv 管理依赖。默认只预览。仅在课程允许、本人有权限并实际参与课堂时启用提交。
 
 ## 先离线验证
@@ -57,3 +59,7 @@ uv run canvas-scanner --live --course 42 --notify --submit --api-version 1
 - 要求登录、定位、验证、提交后读超时、回执不确定时立即提醒人工核对。中途崩溃后，使用相同状态库重启会提醒核对上次未完成的提交。
 - SQLite 保留事件状态和未送达的通知。通知失败独立退避重试，最多间隔 60 秒，开启通知并重启后继续发送。ntfy 接收回执不保证手机已读，网络中断时可能有迟到或重复通知。通知不会再次触发签到。
 - 每个监控实例使用独立的状态库。默认路径为 runtime/events.sqlite3，可用 `--state` 指定。单个状态库仅供一个进程和固定的通知接收方使用，切换账号或接收方请更换路径。
+
+## 许可证
+
+本项目采用 [MIT + NO CLAUDE（MITNC-1.0）](./LICENSE)。使用或再分发时，请留意第 2 条对 Anthropic 及其关联方的授权限制。
